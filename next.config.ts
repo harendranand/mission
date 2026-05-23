@@ -10,11 +10,10 @@ const nextConfig: NextConfig = {
   basePath,
   trailingSlash: true,
   images: {
-    unoptimized: true,
-    remotePatterns: [
-      { protocol: "https", hostname: "i.ytimg.com" },
-      { protocol: "https", hostname: "img.youtube.com" },
-    ],
+    // Custom loader so local images get basePath under static export,
+    // and remote (YouTube) thumbnails pass through. See image-loader.ts.
+    loader: "custom",
+    loaderFile: "./image-loader.ts",
   },
 };
 
