@@ -231,6 +231,52 @@ export const products: Product[] = [
     inStock: true,
     certifications: ISO_GMP,
   },
+  {
+    slug: "satyadham-pathri-care",
+    name: "Satyadham Pathri Care",
+    hindiName: "सत्यधाम पथरी केयर",
+    category: "Kidney & Liver",
+    form: "Churna",
+    shortDesc: "Herbal churna for kidney-stone wellness.",
+    description:
+      "A traditional churna of herbs long used in Ayurveda to support the body's natural ability to pass and prevent stones (पथरी), and to support urinary-tract comfort.",
+    benefits: [
+      "Supports kidney-stone wellness (पथरी)",
+      "Soothes urinary-tract comfort",
+      "Traditional herbal churna",
+    ],
+    price: 629,
+    mrp: 799,
+    packSize: "100 g",
+    image: null,
+    rating: 4.4,
+    reviews: 38,
+    inStock: true,
+    certifications: ISO_GMP,
+  },
+  {
+    slug: "satyadham-shakti-vitality",
+    name: "Satyadham Shakti",
+    hindiName: "सत्यधाम शक्ति",
+    category: "Daily Wellness",
+    form: "Capsule",
+    shortDesc: "Ayurvedic strength, stamina & vitality support.",
+    description:
+      "A revitalising Ayurvedic blend traditionally used to support strength, stamina and everyday vitality (पौरुष, बल) for men and women alike.",
+    benefits: [
+      "Supports strength & stamina",
+      "Everyday vitality & energy",
+      "Classical revitalising herbs",
+    ],
+    price: 799,
+    mrp: 999,
+    packSize: "60 capsules",
+    image: null,
+    rating: 4.5,
+    reviews: 57,
+    inStock: true,
+    certifications: ISO_GMP,
+  },
 ];
 
 export function getProduct(slug: string) {

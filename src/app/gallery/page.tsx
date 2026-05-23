@@ -7,10 +7,15 @@ export const metadata: Metadata = {
 };
 
 const PHOTOS = [
+  { src: "/gallery/mandir-interior.jpg", caption: "Bharat Mata Mandir, Vandematram Dham" },
   { src: "/gallery/satsang.jpg", caption: "Satsang — Sadguru Satyanath ji Maharaj" },
+  { src: "/gallery/puja.jpg", caption: "Aarti & puja at the temple" },
   { src: "/gallery/mahayagya-poster.jpg", caption: "Mission Tiranga Mahayagya" },
   { src: "/gallery/health-camp.jpg", caption: "Free health check-up camp" },
+  { src: "/gallery/tiranga-yatra.jpg", caption: "Tiranga Swabhiman Yatra" },
+  { src: "/gallery/flag-hoisting.jpg", caption: "Flag hoisting ceremony" },
   { src: "/gallery/women-awareness.jpg", caption: "Women's awareness drive" },
+  { src: "/gallery/honour.jpg", caption: "Honouring community leaders" },
   { src: "/gallery/felicitation.jpg", caption: "Felicitation ceremony" },
   { src: "/gallery/rally.jpg", caption: "Purvanchali community rally" },
 ];

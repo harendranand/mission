@@ -45,7 +45,7 @@ export const orgs: Org[] = [
     short: "Women's development",
     description:
       "Poorvanchal Mahila Samaj Kalyan Sangh — a registered society for women's development and empowerment, and the parent body behind Satyadham Herbal.",
-    image: null,
+    image: "/orgs/pmsksangh.jpg",
     panel: true,
     order: 3,
   },
@@ -56,7 +56,7 @@ export const orgs: Org[] = [
     short: "Charitable trust",
     description:
       "A charitable trust supporting the mission's social, spiritual and health-camp initiatives across communities.",
-    image: null,
+    image: "/orgs/ganapati-balaji-trust.jpg",
     panel: true,
     order: 4,
   },
@@ -70,29 +70,6 @@ export const orgs: Org[] = [
     image: "/orgs/satyoga.jpg",
     panel: true,
     order: 5,
-  },
-  // Carried over from the old site — pages exist, but not in the 5-panel grid.
-  {
-    slug: "satdham",
-    name: "Satdham",
-    hindiName: "सतधाम",
-    short: "Sadguru Satyanath ji",
-    description:
-      "The spiritual following of Sant Shiromani Sadguru Satyanath ji Maharaj, Kashi — naam-daan sadhana, healing and seva.",
-    image: "/orgs/satdham.jpg",
-    panel: false,
-    order: 6,
-  },
-  {
-    slug: "mission-tiranga",
-    name: "Mission Tiranga",
-    hindiName: "मिशन तिरंगा",
-    short: "Swachh & Swasth Bharat",
-    description:
-      "A patriotic Swachh evam Swasth Bharat initiative — mahayagya, free health camps and national-pride drives.",
-    image: "/orgs/mission-tiranga.png",
-    panel: false,
-    order: 7,
   },
 ];
 
