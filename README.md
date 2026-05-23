@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Satyadham Herbal — Mission storefront
 
-## Getting Started
+A modern commerce + content demo for **Satyadham Herbal** (Ayurvedic wellness, under
+Poorvanchal Mahila Samaj Kalyan Sangh), replacing the old WordPress site. Built to be
+fast, editable, and Cloudflare-ready.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, React 19, Turbopack) + **TypeScript**
+- **Tailwind CSS v4** with a brand theme (saffron / maroon / gold / Ayurveda green)
+- Hand-rolled **shadcn/ui-style** components (Radix primitives) + **lucide** icons
+- **Zustand** cart (persisted to localStorage)
+- **Cloudflare Workers** deploy via **@opennextjs/cloudflare**
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm build        # production build (Turbopack)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy to Cloudflare (the "later" step)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm approve-builds        # one-time: allow esbuild/workerd post-install scripts
+pnpm preview               # build + run the Worker locally
+pnpm deploy                # build + deploy to Cloudflare (needs `wrangler login`)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`wrangler.jsonc` and `open-next.config.ts` are pre-configured. Point the
+Cloudflare project at `harendranand.com` (or a subdomain) when ready.
 
-## Learn More
+## Editing content (no code knowledge needed for data)
 
-To learn more about Next.js, take a look at the following resources:
+Everything is plain data — no CMS yet:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| What | File |
+| --- | --- |
+| Products (name, price, pack, image, copy) | `src/lib/products.ts` |
+| Organizations / homepage panels | `src/lib/orgs.ts` |
+| Brand name, WhatsApp number, phones, address | `src/lib/site.ts` |
+| Gallery photos | `src/app/gallery/page.tsx` |
+| Images | `public/products`, `public/orgs`, `public/gallery`, `public/brand` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Routes
 
-## Deploy on Vercel
+`/` home · `/shop` (+ `?category=`) · `/product/[slug]` · `/organizations` (+ `/[slug]`)
+· `/gallery` · `/about` · `/contact` · `/checkout`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Demo notes / TODO before launch
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Commerce flow:** catalog + cart + **WhatsApp order** & **Cash-on-Delivery** (no online
+  payment gateway). Razorpay can be added later.
+- **WhatsApp number** in `src/lib/site.ts` is a placeholder (`919004565215`) — confirm it.
+- **Prices** are demo placeholders in ₹; only **Satdham Pain Relief** has a real product
+  photo. Other products show a branded placeholder until real photos are added to
+  `public/products`.
+- **Medical claims** are softened to "traditional Ayurvedic wellness support" with a
+  disclaimer (`DISCLAIMER` in `src/lib/products.ts`). Get a legal review before selling.
+- Consider a headless CMS (Sanity / Payload) so non-technical staff can edit products.

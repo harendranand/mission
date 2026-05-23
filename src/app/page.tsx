@@ -1,65 +1,152 @@
+import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, ShieldCheck, Leaf, BadgeCheck, Truck } from "lucide-react";
+import { site } from "@/lib/site";
+import { featuredProducts } from "@/lib/products";
+import { panelOrgs } from "@/lib/orgs";
+import { Button } from "@/components/ui/button";
+import { ProductCard } from "@/components/product-card";
+import { OrgCard } from "@/components/org-card";
+
+const TRUST = [
+  { icon: Leaf, label: "100% Ayurvedic" },
+  { icon: ShieldCheck, label: "ISO Certified" },
+  { icon: BadgeCheck, label: "GMP Quality" },
+  { icon: Truck, label: "Pan-India Delivery" },
+];
 
 export default function Home() {
+  const featured = featuredProducts();
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Hero */}
+      <section className="relative">
+        <div className="relative h-[72vh] min-h-[460px] w-full">
+          <Image
+            src="/hero.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
+          <div className="absolute inset-0 flex items-center">
+            <div className="mx-auto w-full max-w-6xl px-4">
+              <div className="max-w-xl text-white">
+                <p className="deva text-gold text-lg font-semibold">{site.tagline}</p>
+                <h1 className="font-display mt-2 text-4xl leading-tight font-bold sm:text-5xl">
+                  Ancient Ayurveda,
+                  <br /> for modern wellness
+                </h1>
+                <p className="mt-4 text-white/85">{site.description}</p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Button size="lg" asChild>
+                    <Link href="/shop">
+                      Shop Ayurveda <ArrowRight />
+                    </Link>
+                  </Button>
+                  <Button size="lg" variant="gold" asChild>
+                    <Link href="/organizations">Our Mission</Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* Trust strip */}
+        <div className="bg-maroon text-cream">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-4 sm:grid-cols-4">
+            {TRUST.map((t) => (
+              <div
+                key={t.label}
+                className="flex items-center justify-center gap-2 text-sm font-medium"
+              >
+                <t.icon className="size-5 text-gold" />
+                {t.label}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured products */}
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <p className="text-primary text-sm font-semibold tracking-wide uppercase">
+              Bestsellers
+            </p>
+            <h2 className="font-display text-maroon text-3xl font-bold">
+              Featured remedies
+            </h2>
+          </div>
+          <Button variant="ghost" asChild>
+            <Link href="/shop">
+              View all <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+          {featured.map((p) => (
+            <ProductCard key={p.slug} product={p} />
+          ))}
+        </div>
+      </section>
+
+      {/* Organizations — 5 panels */}
+      <section className="bg-accent/60">
+        <div className="mx-auto max-w-6xl px-4 py-14">
+          <div className="mb-7 text-center">
+            <p className="text-primary text-sm font-semibold tracking-wide uppercase">
+              One mission, many wings
+            </p>
+            <h2 className="font-display text-maroon text-3xl font-bold">
+              Our Organizations
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {panelOrgs.map((o) => (
+              <OrgCard key={o.slug} org={o} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Brand feature */}
+      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 md:grid-cols-2">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl border shadow-sm">
+          <Image
+            src="/brand/satyadham-herbal-banner.png"
+            alt="Satyadham Herbal"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="bg-cream object-contain"
+          />
+        </div>
+        <div>
+          <h2 className="font-display text-maroon text-3xl font-bold">
+            Rooted in tradition, made to standard
+          </h2>
+          <p className="text-muted-foreground mt-4">
+            {site.name} is crafted under {site.legalName} — blending classical
+            Ayurvedic formulations with ISO &amp; GMP manufacturing. From joint
+            care to daily wellness, every product follows{" "}
+            <span className="deva text-maroon font-semibold">
+              “आयुर्वेद अपनाएं, रोग-व्याधि से मुक्ति पाएं”
+            </span>
+            .
           </p>
+          <div className="mt-6 flex gap-3">
+            <Button asChild>
+              <Link href="/shop">Explore the range</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link href="/about">Our story</Link>
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }

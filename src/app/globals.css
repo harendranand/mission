@@ -1,26 +1,108 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.75rem;
+
+  /* Brand palette — VandeMataram / Satyadham */
+  --saffron: #ff6f00;
+  --saffron-dark: #e05f00;
+  --maroon: #6b0f1a;
+  --gold: #c9a94e;
+  --herb: #2f7d4f; /* Ayurveda green */
+  --cream: #faf6ee;
+
+  /* Semantic tokens (shadcn-style) */
+  --background: #faf6ee;
+  --foreground: #241c15;
+  --card: #ffffff;
+  --card-foreground: #241c15;
+  --popover: #ffffff;
+  --popover-foreground: #241c15;
+  --primary: #ff6f00;
+  --primary-foreground: #ffffff;
+  --secondary: #6b0f1a;
+  --secondary-foreground: #fff7ec;
+  --muted: #f2ebe0;
+  --muted-foreground: #6f655a;
+  --accent: #f7ecdf;
+  --accent-foreground: #6b0f1a;
+  --destructive: #c0392b;
+  --border: #e8ddcc;
+  --input: #e8ddcc;
+  --ring: #ff6f00;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand utilities: bg-saffron, text-maroon, etc. */
+  --color-saffron: var(--saffron);
+  --color-saffron-dark: var(--saffron-dark);
+  --color-maroon: var(--maroon);
+  --color-gold: var(--gold);
+  --color-herb: var(--herb);
+  --color-cream: var(--cream);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --font-deva: var(--font-deva);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-sans), serif;
+  }
+  .deva,
+  :lang(hi) {
+    font-family: var(--font-deva), var(--font-sans), sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Subtle temple-jali texture for hero / section backgrounds */
+.bg-jali {
+  background-color: var(--maroon);
+  background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(201, 169, 78, 0.18) 1px,
+      transparent 0
+    );
+  background-size: 22px 22px;
 }
