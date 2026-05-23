@@ -4,9 +4,11 @@ import { ArrowRight, ShieldCheck, Leaf, BadgeCheck, Truck } from "lucide-react";
 import { site } from "@/lib/site";
 import { featuredProducts } from "@/lib/products";
 import { panelOrgs } from "@/lib/orgs";
+import { recentPosts } from "@/lib/posts";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/product-card";
 import { OrgCard } from "@/components/org-card";
+import { PostCard } from "@/components/post-card";
 
 const TRUST = [
   { icon: Leaf, label: "100% Ayurvedic" },
@@ -17,6 +19,7 @@ const TRUST = [
 
 export default function Home() {
   const featured = featuredProducts();
+  const recent = recentPosts(3);
   return (
     <>
       {/* Hero */}
@@ -111,6 +114,28 @@ export default function Home() {
               <OrgCard key={o.slug} org={o} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Latest updates */}
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <div className="mb-7 flex items-end justify-between">
+          <div>
+            <p className="text-primary text-sm font-semibold tracking-wide uppercase">
+              From the mission
+            </p>
+            <h2 className="font-display text-maroon text-3xl font-bold">Latest updates</h2>
+          </div>
+          <Button variant="ghost" asChild>
+            <Link href="/blog">
+              All updates <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {recent.map((p) => (
+            <PostCard key={p.slug} post={p} />
+          ))}
         </div>
       </section>
 
